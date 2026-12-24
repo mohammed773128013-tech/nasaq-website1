@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أعمالنا — نسق للحلول الرقمية</title>
+  <link rel="stylesheet" href="ملف التنسيق.css">
+</head>
+<body>
+<header>
+  <div class="container nav-wrap">
+    <a href="الصفحه الرئيسيه.html" class="brand-logo-wrap" aria-label="نسق للحلول الرقمية">
+      <span class="brand-logo-box"><img src="IMG-20261224-WA0008.jpg" alt="شعار نسق للحلول الرقمية" style="height:38px;width:auto;display:block;"></span>
+    </a>
+    <nav>
+      <a href="الصفحه الرئيسيه.html">الرئيسية</a>
+      <a href="من نحن.html">من نحن</a>
+      <a href="خدماتنا.html">خدماتنا</a>
+      <a href="صفحه اعمالنا.html" class="active">أعمالنا</a>
+      <a href="تواصل معنا.html" class="btn btn-primary btn-sm">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+  <section class="section"><div class="container">
+    <div class="section-head"><h2 id="secret-trigger" style="cursor:default;user-select:none;">معرض أعمال الويب</h2><p>نماذج مواقع وتصاميم قمنا بصناعتها وتطويرها لتلبية احتياجات العملاء.</p></div>
+    <div class="filters" id="category-filters">
+      <button type="button" class="chip active" data-cat="الكل">الكل</button>
+      <button type="button" class="chip" data-cat="مواقع تعريفية">مواقع تعريفية</button>
+      <button type="button" class="chip" data-cat="متاجر ومنصات">متاجر ومنصات</button>
+      <button type="button" class="chip" data-cat="صفحات هبوط">صفحات هبوط</button>
+    </div>
+    <div id="admin-box" class="admin-box" style="display:none;">
+      <div id="auth-panel">
+        <h3 style="margin-bottom:10px;">دخول إدارة رفع الأعمال</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input id="pass-input" type="password" class="input" style="max-width:260px;" placeholder="أدخل رمز الإدارة" autocomplete="off">
+          <button id="unlock-btn" type="button" class="btn btn-primary">تفعيل الرفع</button>
+          <button id="hide-admin-btn" type="button" class="btn btn-ghost">إخفاء</button>
+        </div>
+        <div id="auth-msg"></div>
+      </div>
+      <div id="upload-panel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+          <strong>وضع الإدارة مفعل — أضف أعمال الويب بسهولة</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="export-btn" type="button" class="btn btn-ghost btn-sm">تصدير نسخة JSON</button>
+            <label class="btn btn-ghost btn-sm" style="margin:0;">استيراد JSON<input id="import-input" type="file" accept="application/json" style="display:none;"></label>
+            <button id="lock-btn" type="button" class="btn btn-ghost btn-sm">قفل وإخفاء</button>
+          </div>
+        </div>
+        <form id="add-work-form">
+          <div class="form-grid">
+            <div class="field"><label for="work-title">اسم المشروع / الموقع</label><input id="work-title" type="text" class="input" placeholder="مثال: منصة نسق العقارية" required></div>
+            <div class="field"><label for="work-cat">التصنيف</label><select id="work-cat"><option value="مواقع تعريفية">مواقع تعريفية</option><option value="متاجر ومنصات">متاجر ومنصات</option><option value="صفحات هبوط">صفحات هبوط</option></select></div>
+            <div class="field"><label for="work-url">رابط المعاينة (اختياري)</label><input id="work-url" type="url" class="input" placeholder="https://example.com"></div>
+          </div>
+          <div class="field"><label for="work-desc">وصف مختصر للعمل</label><input id="work-desc" type="text" class="input" placeholder="تصميم متجاوب، سرعة عالية، وتجربة مستخدم مخصصة"></div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:12px;">
+            <input id="gallery-input" type="file" accept="image/*" multiple class="input" style="max-width:380px;">
+            <button type="submit" class="btn btn-primary">إضافة العمل للمعرض</button>
+            <button id="clear-all-btn" type="button" class="btn btn-danger">حذف كل الأعمال</button>
+          </div>
+        </form>
+        <div id="upload-msg"></div>
+      </div>
+    </div>
+    <div id="empty-state" class="empty-state">لا توجد أعمال مضافة حاليًا في هذا القسم.</div>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </div></section>
+  <div id="lightbox" class="modal" role="dialog" aria-modal="true"><div class="modal-card">
+    <img id="lightbox-img" src="" alt="معاينة العمل">
+    <div class="modal-foot"><div><strong id="lightbox-title"></strong><div id="lightbox-desc" style="color:var(--text-muted);font-size:0.88rem;"></div></div>
+      <div style="display:flex;gap:8px;"><a id="lightbox-link" href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="display:none;">فتح الرابط</a><button id="lightbox-close" type="button" class="btn btn-ghost btn-sm">إغلاق</button></div>
+    </div>
+  </div></div>
+<footer>
+  <div class="container footer-wrap">
+    <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;"><img src="شعار.svg" alt="شعار نسق للحلول الرقمية" style="height:34px;width:auto;display:block;"><span>جميع الحقوق محفوظة &copy; 2026 — <strong>نسق للحلول الرقمية</strong> (تصميم وتطوير مواقع الويب)</span></div>
+    <div>واتساب واتصال مباشر: <a href="https://wa.me/967784437755" style="color:var(--accent);text-decoration:none;font-weight:700;">784437755</a></div>
+  </div>
+</footer>
+  <script>
+    const OWNER_PASS = "4410";
+    const STORAGE_KEY = "nasaq_web_portfolio_v2";
+    const DB_NAME = "NasaqPortfolioDB";
+    const STORE_NAME = "works";
+
+    let isUnlocked = false;
+    let activeCategory = "الكل";
+    let tapTimes = [];
+    let worksCache = [];
+
+    const secretTrigger = document.getElementById("secret-trigger");
+    const adminBox = document.getElementById("admin-box");
+    const authPanel = document.getElementById("auth-panel");
+    const uploadPanel = document.getElementById("upload-panel");
+    const passInput = document.getElementById("pass-input");
+    const unlockBtn = document.getElementById("unlock-btn");
+    const lockBtn = document.getElementById("lock-btn");
+    const hideAdminBtn = document.getElementById("hide-admin-btn");
+    const authMsg = document.getElementById("auth-msg");
+    const uploadMsg = document.getElementById("upload-msg");
+    const addWorkForm = document.getElementById("add-work-form");
+    const galleryInput = document.getElementById("gallery-input");
+    const clearAllBtn = document.getElementById("clear-all-btn");
+    const galleryGrid = document.getElementById("gallery-grid");
+    const emptyState = document.getElementById("empty-state");
+    const exportBtn = document.getElementById("export-btn");
+    const importInput = document.getElementById("import-input");
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxTitle = document.getElementById("lightbox-title");
+    const lightboxDesc = document.getElementById("lightbox-desc");
+    const lightboxLink = document.getElementById("lightbox-link");
+    const lightboxClose = document.getElementById("lightbox-close");
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) return resolve(null);
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadWorks() {
+      try {
+        const db = await openDB();
+        if (db) {
+          const tx = db.transaction(STORE_NAME, "readonly");
+          const store = tx.objectStore(STORE_NAME);
+          const list = await new Promise((resolve, reject) => {
+            const r = store.getAll();
+            r.onsuccess = () => resolve(r.result || []);
+            r.onerror = () => reject(r.error);
+          });
+          if (list.length) return list.sort((a, b) => b.id - a.id);
+        }
+      } catch {}
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { return []; }
+    }
+
+    async function saveWorks(items) {
+      worksCache = items;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 12))); } catch {}
+      try {
+        const db = await openDB();
+        if (db) {
+          const tx = db.transaction(STORE_NAME, "readwrite");
+          const store = tx.objectStore(STORE_NAME);
+          store.clear();
+          for (const item of items) store.put(item);
+        }
+      } catch {}
+    }
+
+    function setMsg(el, text, ok) {
+      el.textContent = text;
+      el.className = "status-msg " + (ok ? "ok" : "err");
+    }
+
+    function openSecretAuth() {
+      adminBox.style.display = "block";
+      if (!isUnlocked) {
+        authPanel.style.display = "block";
+        uploadPanel.style.display = "none";
+        passInput.focus();
+      }
+    }
+
+    function hideSecretAdmin() {
+      isUnlocked = false;
+      uploadPanel.style.display = "none";
+      authPanel.style.display = "block";
+      adminBox.style.display = "none";
+      passInput.value = "";
+      authMsg.textContent = "";
+      renderGallery();
+    }
+
+    secretTrigger.addEventListener("click", () => {
+      const now = Date.now();
+      tapTimes = tapTimes.filter(t => now - t < 2000);
+      tapTimes.push(now);
+      if (tapTimes.length >= 5) { tapTimes = []; openSecretAuth(); }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.ctrlKey && e.shiftKey && (e.key === "L" || e.key === "l")) {
+        e.preventDefault();
+        openSecretAuth();
+      }
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+
+    unlockBtn.addEventListener("click", () => {
+      if (passInput.value === OWNER_PASS) {
+        isUnlocked = true;
+        authPanel.style.display = "none";
+        uploadPanel.style.display = "block";
+        passInput.value = "";
+        authMsg.textContent = "";
+        renderGallery();
+      } else {
+        setMsg(authMsg, "الرمز غير صحيح.", false);
+      }
+    });
+
+    lockBtn.addEventListener("click", hideSecretAdmin);
+    hideAdminBtn.addEventListener("click", hideSecretAdmin);
+
+    document.querySelectorAll("#category-filters .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#category-filters .chip").forEach(c => c.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderGallery();
+      });
+    });
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    addWorkForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isUnlocked) return;
+      const title = document.getElementById("work-title").value.trim();
+      const cat = document.getElementById("work-cat").value;
+      const url = document.getElementById("work-url").value.trim();
+      const desc = document.getElementById("work-desc").value.trim() || "مشروع ويب مصمم ومطور بواسطة نسق.";
+      const files = Array.from(galleryInput.files || []).filter(f => f.type.startsWith("image/"));
+
+      const current = await loadWorks();
+      if (files.length) {
+        for (let i = 0; i < files.length; i++) {
+          const src = await readFileAsDataUrl(files[i]);
+          current.unshift({
+            id: Date.now() + i,
+            title: files.length > 1 ? `${title} (${i + 1})` : title,
+            category: cat, url, desc, src
+          });
+        }
+      } else {
+        current.unshift({ id: Date.now(), title, category: cat, url, desc, src: "" });
+      }
+
+      await saveWorks(current);
+      setMsg(uploadMsg, `تمت إضافة العمل "${title}" بنجاح.`, true);
+      addWorkForm.reset();
+      renderGallery();
+    });
+
+    clearAllBtn.addEventListener("click", async () => {
+      if (!isUnlocked) return;
+      await saveWorks([]);
+      setMsg(uploadMsg, "تم حذف جميع الأعمال.", true);
+      renderGallery();
+    });
+
+    exportBtn.addEventListener("click", async () => {
+      const data = await loadWorks();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "nasaq-works.json";
+      a.click();
+    });
+
+    importInput.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        if (!Array.isArray(parsed)) throw new Error();
+        await saveWorks(parsed);
+        setMsg(uploadMsg, `تم استيراد ${parsed.length} عمل بنجاح.`, true);
+        renderGallery();
+      } catch {
+        setMsg(uploadMsg, "ملف JSON غير صالح.", false);
+      }
+      importInput.value = "";
+    });
+
+    function renderGallery() {
+      const filtered = activeCategory === "الكل" ? worksCache : worksCache.filter(w => w.category === activeCategory);
+      galleryGrid.innerHTML = "";
+      emptyState.style.display = filtered.length ? "none" : "block";
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "work-card";
+        const thumb = document.createElement("div");
+        thumb.className = "work-thumb";
+        if (item.src) {
+          const img = document.createElement("img");
+          img.src = item.src; img.alt = item.title;
+          thumb.appendChild(img);
+        } else {
+          thumb.innerHTML = `<div style="height:100%;display:grid;place-items:center;color:var(--accent);font-weight:800;">${item.title}</div>`;
+        }
+        const badge = document.createElement("span");
+        badge.className = "work-badge"; badge.textContent = item.category || "موقع ويب";
+        thumb.appendChild(badge);
+        thumb.addEventListener("click", () => openLightbox(item));
+
+        const body = document.createElement("div");
+        body.className = "work-body";
+        body.innerHTML = `<div class="work-title">${item.title}</div><div class="work-desc">${item.desc || ""}</div>`;
+        const actions = document.createElement("div");
+        actions.className = "work-actions";
+        if (item.url) {
+          const a = document.createElement("a");
+          a.href = item.url; a.target = "_blank"; a.rel = "noopener";
+          a.className = "btn btn-primary btn-sm"; a.textContent = "معاينة";
+          actions.appendChild(a);
+        }
+        if (isUnlocked) {
+          const del = document.createElement("button");
+          del.type = "button"; del.className = "btn btn-danger btn-sm"; del.textContent = "حذف";
+          del.addEventListener("click", async () => {
+            await saveWorks(worksCache.filter(w => w.id !== item.id));
+            renderGallery();
+          });
+          actions.appendChild(del);
+        }
+        body.appendChild(actions);
+        card.appendChild(thumb); card.appendChild(body);
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    function openLightbox(item) {
+      lightboxImg.src = item.src || "";
+      lightboxImg.style.display = item.src ? "block" : "none";
+      lightboxTitle.textContent = item.title;
+      lightboxDesc.textContent = item.desc || "";
+      if (item.url) { lightboxLink.href = item.url; lightboxLink.style.display = "inline-flex"; }
+      else { lightboxLink.style.display = "none"; }
+      lightbox.classList.add("open");
+    }
+
+    lightboxClose.addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+
+    (async () => { worksCache = await loadWorks(); renderGallery(); })();
+</script>
+</body>
+</html>
